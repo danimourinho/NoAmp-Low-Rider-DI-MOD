@@ -1,0 +1,178 @@
+@prefix doap:   <http://usefulinc.com/ns/doap#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix mod:    <http://moddevices.com/ns/mod#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units:  <http://lv2plug.in/ns/extensions/units#> .
+
+# Hand-written; must match plugins/noamp-lrdi (port order = the Parameters enum).
+# Ports are frozen once shared: never reorder, rename or remove them.
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD>
+    a lv2:Plugin , lv2:SimulatorPlugin ;
+    doap:name "NoAmp Low Rider DI" ;
+    doap:license <http://spdx.org/licenses/AGPL-3.0-or-later.html> ;
+    doap:maintainer [ foaf:name "NoAmp" ; foaf:homepage <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ] ;
+    mod:brand "NoAmp" ;
+    mod:label "Low Rider DI" ;
+    rdfs:comment """Circuit model of the three revisions of the Tech 21 SansAmp Bass Driver DI: V1 Early (op-amp rail clipping, shelving tone stack), V1 Late and V2 (zener clipping module, peaking tone stack; V2 adds Mid, Mid Shift and Bass Shift). Ported to MOD from NoAmp Low Rider DI by Leigh Pierce (tehguitarist), AGPL-3.0.""" ;
+    lv2:minorVersion 2 ;
+    lv2:microVersion 1 ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:requiredFeature <http://lv2plug.in/ns/ext/options#options> ,
+                        <http://lv2plug.in/ns/ext/urid#map> ;
+    lv2:extensionData <http://lv2plug.in/ns/ext/options#interface> ;
+    lv2:port [
+        a lv2:InputPort , lv2:AudioPort ;
+        lv2:index 0 ;
+        lv2:symbol "in" ;
+        lv2:name "In"
+    ] , [
+        a lv2:OutputPort , lv2:AudioPort ;
+        lv2:index 1 ;
+        lv2:symbol "out" ;
+        lv2:name "Out"
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 2 ;
+        lv2:symbol "revision" ;
+        lv2:name "Revision" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 2 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint
+            [ rdfs:label "V1 Early" ; rdf:value 0 ] ,
+            [ rdfs:label "V1 Late" ; rdf:value 1 ] ,
+            [ rdfs:label "V2" ; rdf:value 2 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 3 ;
+        lv2:symbol "drive" ;
+        lv2:name "Drive" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 4 ;
+        lv2:symbol "presence" ;
+        lv2:name "Presence" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 5 ;
+        lv2:symbol "blend" ;
+        lv2:name "Blend" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 6 ;
+        lv2:symbol "level" ;
+        lv2:name "Level" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 7 ;
+        lv2:symbol "bass" ;
+        lv2:name "Bass" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 8 ;
+        lv2:symbol "treble" ;
+        lv2:name "Treble" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 9 ;
+        lv2:symbol "mid" ;
+        lv2:name "Mid (V2)" ;
+        lv2:default 5 ;
+        lv2:minimum 0 ;
+        lv2:maximum 10
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 10 ;
+        lv2:symbol "mid_shift" ;
+        lv2:name "Mid Shift (V2)" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint
+            [ rdfs:label "500 Hz" ; rdf:value 0 ] ,
+            [ rdfs:label "1000 Hz" ; rdf:value 1 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 11 ;
+        lv2:symbol "bass_shift" ;
+        lv2:name "Bass Shift (V2)" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint
+            [ rdfs:label "40 Hz" ; rdf:value 0 ] ,
+            [ rdfs:label "80 Hz" ; rdf:value 1 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 12 ;
+        lv2:symbol "input_trim" ;
+        lv2:name "Input Trim" ;
+        lv2:default 0 ;
+        lv2:minimum -18 ;
+        lv2:maximum 18 ;
+        units:unit units:db
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 13 ;
+        lv2:symbol "output_trim" ;
+        lv2:name "Output Trim" ;
+        lv2:default 0 ;
+        lv2:minimum -18 ;
+        lv2:maximum 18 ;
+        units:unit units:db
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 14 ;
+        lv2:symbol "oversampling" ;
+        lv2:name "Oversampling" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 2 ;
+        lv2:portProperty lv2:integer , lv2:enumeration ;
+        lv2:scalePoint
+            [ rdfs:label "1x" ; rdf:value 0 ] ,
+            [ rdfs:label "2x" ; rdf:value 1 ] ,
+            [ rdfs:label "4x" ; rdf:value 2 ]
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 15 ;
+        lv2:symbol "hq" ;
+        lv2:name "HQ" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled
+    ] , [
+        a lv2:InputPort , lv2:ControlPort ;
+        lv2:index 16 ;
+        lv2:symbol "lv2_enabled" ;
+        lv2:name "Enabled" ;
+        lv2:default 1 ;
+        lv2:minimum 0 ;
+        lv2:maximum 1 ;
+        lv2:portProperty lv2:integer , lv2:toggled ;
+        lv2:designation lv2:enabled
+    ] .

@@ -1,0 +1,224 @@
+@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
+@prefix pset: <http://lv2plug.in/ns/ext/presets#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD>
+    a lv2:Plugin , lv2:SimulatorPlugin ;
+    lv2:binary <noamp-lrdi_dsp.so> ;
+    rdfs:seeAlso <noamp-lrdi.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset01>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - Fat Tube" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset02>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - Bassman" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset03>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - SVT" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset04>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - King X" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset05>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - Slap" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset06>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - Reggae" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset07>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - Crimson" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset08>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - Solo" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset09>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - Clean" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset10>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - Acoustic" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset11>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - Chapman Low" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset12>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Early - Chapman High" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset13>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - Fat Tube" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset14>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - Bassman" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset15>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - SVT" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset16>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - King X" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset17>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - Slap" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset18>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - Reggae" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset19>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - Crimson" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset20>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - Solo" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset21>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - Clean" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset22>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - Acoustic" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset23>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - Chapman Low" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset24>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V1 Late - Chapman High" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset25>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - Fat Tube" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset26>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - Bassman" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset27>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - SVT" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset28>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - King X" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset29>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - Slap" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset30>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - Reggae" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset31>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - Yes" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset32>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - Jaco" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset33>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - Clean" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset34>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - Acoustic" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset35>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - 80s" ;
+    rdfs:seeAlso <presets.ttl> .
+
+<https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD#preset36>
+    a pset:Preset ;
+    lv2:appliesTo <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ;
+    rdfs:label "V2 - Active Emu" ;
+    rdfs:seeAlso <presets.ttl> .

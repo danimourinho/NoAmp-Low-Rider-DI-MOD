@@ -168,6 +168,11 @@ Platform installers (`.pkg` on macOS with an AU/VST3 choice screen, `.exe` via N
 Actions workflow (manual `workflow_dispatch` trigger only). Alternatively, build from source per
 above and copy the resulting AU/VST3/LV2 bundle into your system's plugin folder.
 
+## MOD Devices (Duo, Duo X, Dwarf)
+
+An LV2 build for MOD devices lives in [`mod/`](mod/README.md): same circuit model, all three
+revisions, the factory presets, and a package file for [builder.mod.audio](https://builder.mod.audio/buildroot).
+
 ## Known Limitations
 
 - AU is macOS-only (no AU on Windows/Linux, matching the format itself)
