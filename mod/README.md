@@ -2,7 +2,7 @@
 
 This folder builds NoAmp Low Rider DI as an LV2 plugin for the MOD Duo, Duo X and Dwarf. The sound
 is the desktop plugin's: the circuit model in `../src/dsp` is compiled unchanged, and the MOD plugin's
-output nulls against the desktop renderer (`analysis/offline_render.cpp`) to about -145 dB, which is
+output nulls against the desktop renderer (`analysis/offline_render.cpp` in the original repository, or the `desktop-original` tag) to about -145 dB, which is
 float rounding, for all three revisions at 1x, 2x and 4x oversampling.
 
 ## Installing on your MOD
