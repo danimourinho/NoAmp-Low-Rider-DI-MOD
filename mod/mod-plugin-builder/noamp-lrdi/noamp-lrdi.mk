@@ -15,7 +15,7 @@
 #
 ######################################
 
-NOAMP_LRDI_VERSION = 93e6ab2cc5382bf241ebb9d3470ba52fc8c50252
+NOAMP_LRDI_VERSION = 0784103b7f286c4ba7cbc9627fb31a310bc1b9d8
 NOAMP_LRDI_SITE = https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD.git
 NOAMP_LRDI_SITE_METHOD = git
 NOAMP_LRDI_BUNDLES = noamp-lrdi.lv2
