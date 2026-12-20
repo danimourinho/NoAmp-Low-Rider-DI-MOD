@@ -68,7 +68,7 @@ sheet for each revision) are included.
 
 The desktop (VST3/AU) plugin, its analysis tools and documentation stay in the
 [original repository](https://github.com/tehguitarist/NoAmp-Low-Rider-DI); the last desktop state of
-this fork is tagged `desktop-original`.
+this fork is kept on the `desktop-original` branch.
 
 ## Credits and licence
 
