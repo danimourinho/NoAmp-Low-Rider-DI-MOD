@@ -7,7 +7,9 @@ function (event, funcs) {
     function showRevision(v) {
         v = Math.max(0, Math.min(2, Math.round(v)));
         d.rev = v;
-        var root = icon.is('.mod-pedal') ? icon : icon.find('.mod-pedal').first();
+        // mod-ui's event.icon is its own outer div.mod-pedal; the face's root is the one inside it
+        var inner = icon.find('.mod-pedal');
+        var root = inner.length ? inner.first() : icon;
         root.removeClass('rev0 rev1 rev2').addClass('rev' + v);
         icon.find('.nalr-sel').removeClass('p0 p1 p2').addClass('p' + v);
     }
