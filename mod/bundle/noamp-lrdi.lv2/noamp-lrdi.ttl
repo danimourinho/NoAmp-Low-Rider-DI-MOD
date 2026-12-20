@@ -15,9 +15,13 @@
     doap:maintainer [ foaf:name "NoAmp" ; foaf:homepage <https://github.com/danimourinho/NoAmp-Low-Rider-DI-MOD> ] ;
     mod:brand "NoAmp" ;
     mod:label "Low Rider DI" ;
-    rdfs:comment """Circuit model of the three revisions of the Tech 21 SansAmp Bass Driver DI: V1 Early (op-amp rail clipping, shelving tone stack), V1 Late and V2 (zener clipping module, peaking tone stack; V2 adds Mid, Mid Shift and Bass Shift). Ported to MOD from NoAmp Low Rider DI by Leigh Pierce (tehguitarist), AGPL-3.0.""" ;
+    rdfs:comment """Circuit model of the three revisions of the Tech 21 SansAmp Bass Driver DI: V1 Early (op-amp rail clipping, shelving tone stack), V1 Late and V2 (zener clipping module, peaking tone stack; V2 adds Mid, Mid Shift and Bass Shift). Pick the revision with the selector on the pedal.
+
+Original plugin: NoAmp Low Rider DI by Leigh Pierce (tehguitarist), https://github.com/tehguitarist/NoAmp-Low-Rider-DI, licensed AGPL-3.0. Pedal face built from the original plugin's artwork.
+
+Ported to MOD Devices By HLG Audio Labs.""" ;
     lv2:minorVersion 2 ;
-    lv2:microVersion 1 ;
+    lv2:microVersion 2 ;
     lv2:optionalFeature lv2:hardRTCapable ;
     lv2:requiredFeature <http://lv2plug.in/ns/ext/options#options> ,
                         <http://lv2plug.in/ns/ext/urid#map> ;

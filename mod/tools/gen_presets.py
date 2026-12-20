@@ -61,7 +61,7 @@ def main():
            "<%s>" % URI,
            "    a lv2:Plugin , lv2:SimulatorPlugin ;",
            "    lv2:binary <noamp-lrdi_dsp.so> ;",
-           "    rdfs:seeAlso <noamp-lrdi.ttl> .",
+           "    rdfs:seeAlso <noamp-lrdi.ttl> , <modgui.ttl> .",
            ""]
     pre = ["@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .",
            "@prefix pset: <http://lv2plug.in/ns/ext/presets#> .",

@@ -26,6 +26,15 @@ float rounding, for all three revisions at 1x, 2x and 4x oversampling.
 | Oversampling | 1x, 2x, 4x | Quality against CPU. Default 2x, as on the desktop. |
 | HQ | on, off | Accurate zener solver (on) or the cheaper one (off). V1 Late and V2 only. |
 
+## Pedal face
+
+The face in the MOD web interface uses the original plugin's art: the three faceplates, the knob,
+footswitch, red ACTIVE LED and revision selector. Click V1 EARLY, V1 LATE or V2 on the selector to
+switch circuits; the faceplate and layout follow, as on the desktop (V2 moves Presence and Bass and
+adds the Mid knob and the two Shift buttons, with the selected frequency lit). Input/Output Trim,
+Oversampling and HQ aren't on the face; they're in the plugin's settings on the unit and in the
+web interface.
+
 The bypass is built in and crossfades over 5 ms, so switching never clicks. The 36 factory presets of
 the desktop plugin (Tech 21's own settings sheet, for V1 Early, V1 Late and V2) are included.
 
@@ -44,6 +53,7 @@ Dwarf and Duo X start at 2x; on the Duo, 1x may be needed. HQ off saves 5 to 10%
 | --- | --- |
 | `plugins/noamp-lrdi/` | The DPF wrapper (`NoAmpPlugin.cpp`), mirroring `src/PluginProcessor.cpp`'s `processBlock` |
 | `bundle/noamp-lrdi.lv2/` | Hand-written TTL; `manifest.ttl` and `presets.ttl` come from `tools/gen_presets.py` |
+| `bundle/noamp-lrdi.lv2/modgui*` | The pedal face. Images, template and CSS come from `tools/build_face.py`; `modgui.ttl` and `script-noamp.js` are hand-written |
 | `shim/juce_dsp/` | Stand-in for the one JUCE class the circuit uses, `juce::dsp::Oversampling<double>`: a port of JUCE 8's FIR half-band stages with coefficients dumped from JUCE. `tests/os_shim_test.cpp` checks it bit-for-bit against real JUCE output (`tests/os_ref.bin`) |
 | `dpf/`, `vendor/chowdsp_wdf/` | Vendored DPF (DSP-only parts, ISC) and chowdsp_wdf (BSD-3), so the builder needs no git submodules |
 | `mod-plugin-builder/noamp-lrdi/noamp-lrdi.mk` | The package file for builder.mod.audio |
@@ -63,7 +73,13 @@ Dwarf and Duo X start at 2x; on the Duo, 1x may be needed. HQ off saves 5 to 10%
 
 ## Credits and licences
 
-NoAmp Low Rider DI is by Leigh Pierce (tehguitarist), AGPL-3.0; this port keeps that licence.
+NoAmp Low Rider DI is by Leigh Pierce (tehguitarist),
+[github.com/tehguitarist/NoAmp-Low-Rider-DI](https://github.com/tehguitarist/NoAmp-Low-Rider-DI),
+AGPL-3.0; this port keeps that licence. **Ported to MOD Devices By HLG Audio Labs.**
+
+The pedal face (`bundle/noamp-lrdi.lv2/modgui/`) is built by `tools/build_face.py` from the
+original plugin's artwork in `../ui/` (faceplates, knob, footswitch, LED, selector, buttons), with
+the selector labels set in Anton (SIL OFL 1.1, `../src/ui/fonts/OFL.txt`) as on the desktop.
 The MOD build follows the [MOD plugin playbook](https://github.com/Kiwooky/MOD-plugin-playbook)
 (MIT, `tools/LICENSE-mod-plugin-playbook.txt`; `tools/lv2test.py`, `lv2host.c`, `ttlcmp.py` and
 `package_harness.mk` are from it). DPF is ISC (`dpf/LICENSE`), chowdsp_wdf is BSD-3-Clause

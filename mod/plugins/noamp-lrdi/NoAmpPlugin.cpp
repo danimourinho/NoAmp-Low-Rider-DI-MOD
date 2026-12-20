@@ -76,12 +76,15 @@ protected:
     const char* getLabel() const override { return "NoAmpLowRiderDI"; }
     const char* getDescription() const override
     {
-        return "Circuit model of the three SansAmp Bass Driver DI revisions (V1 Early, V1 Late, V2).";
+        return "Circuit model of the three SansAmp Bass Driver DI revisions (V1 Early, V1 Late, V2). "
+               "Original plugin: NoAmp Low Rider DI by Leigh Pierce (tehguitarist), "
+               "https://github.com/tehguitarist/NoAmp-Low-Rider-DI, AGPL-3.0. "
+               "Ported to MOD Devices By HLG Audio Labs.";
     }
     const char* getMaker() const override { return DISTRHO_PLUGIN_BRAND; }
     const char* getHomePage() const override { return DISTRHO_PLUGIN_URI; }
     const char* getLicense() const override { return "AGPL-3.0-or-later"; }
-    uint32_t getVersion() const override { return d_version(1, 0, 1); } // = lv2:minorVersion 2, lv2:microVersion 1
+    uint32_t getVersion() const override { return d_version(1, 0, 2); } // = lv2:minorVersion 2, lv2:microVersion 2
     int64_t getUniqueId() const override { return d_cconst('N', 'L', 'R', 'm'); }
 
     void initParameter(uint32_t index, Parameter& p) override

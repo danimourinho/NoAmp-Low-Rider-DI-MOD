@@ -1,0 +1,40 @@
+/* NoAmp Low Rider DI face, built by mod/tools/build_face.py from the original UI art */
+.nalr{{{cns}}} { position: absolute; width: 570px; height: 435px; background-image: url(/resources/face-v1e.png{{{ns}}}); background-size: 570px 435px; }
+.nalr{{{cns}}}.rev1 { background-image: url(/resources/face-v1l.png{{{ns}}}); }
+.nalr{{{cns}}}.rev2 { background-image: url(/resources/face-v2.png{{{ns}}}); }
+.nalr{{{cns}}} .nalr-knob { position: absolute; width: 75px; height: 75px; z-index: 21; cursor: pointer; background-image: url(/resources/knob.png{{{ns}}}); background-repeat: no-repeat; }
+.nalr{{{cns}}} .nalr-foot { position: absolute; width: 78px; height: 78px; z-index: 21; cursor: pointer; background-image: url(/resources/foot.png{{{ns}}}); background-position: 0 0; }
+.nalr{{{cns}}} .nalr-foot:active { background-position: -78px 0; }
+.nalr{{{cns}}} .nalr-btn { position: absolute; width: 36px; height: 36px; z-index: 21; cursor: pointer; background-image: url(/resources/button.png{{{ns}}}); background-position: 0 0; }
+.nalr{{{cns}}} .nalr-btn:active { background-position: -36px 0; }
+.nalr{{{cns}}} .nalr-led { position: absolute; width: 35px; height: 35px; z-index: 20; background-image: url(/resources/led.png{{{ns}}}); background-position: 0 0; }
+.nalr{{{cns}}} .nalr-led.on { background-position: -35px 0; }
+.nalr{{{cns}}} .nalr-sel { position: absolute; left: 43px; top: 186px; width: 208px; height: 63px; z-index: 20; background-image: url(/resources/selector.png{{{ns}}}); background-position: 0 0; }
+.nalr{{{cns}}} .nalr-zone { position: absolute; left: 43px; width: 208px; height: 19px; z-index: 22; cursor: pointer; }
+.nalr{{{cns}}} .nalr-zone.z0 { top: 188px; }
+.nalr{{{cns}}} .nalr-zone.z1 { top: 208px; }
+.nalr{{{cns}}} .nalr-zone.z2 { top: 227px; }
+.nalr{{{cns}}} .nalr-sel.p0 { background-position: -0px 0; }
+.nalr{{{cns}}} .nalr-sel.p1 { background-position: -208px 0; }
+.nalr{{{cns}}} .nalr-sel.p2 { background-position: -416px 0; }
+.nalr{{{cns}}} .nalr-val-mid_shift { position: absolute; left: 146px; top: 288px; width: 88px; height: 17px; z-index: 20; transform: rotate(-14.5deg); background-image: url(/resources/val-mid_shift.png{{{ns}}}); background-position: 0 0; }
+.nalr{{{cns}}} .nalr-val-mid_shift.p1 { background-position: -88px 0; }
+.nalr{{{cns}}} .nalr-val-bass_shift { position: absolute; left: 214px; top: 288px; width: 53px; height: 17px; z-index: 20; transform: rotate(-14.5deg); background-image: url(/resources/val-bass_shift.png{{{ns}}}); background-position: 0 0; }
+.nalr{{{cns}}} .nalr-val-bass_shift.p1 { background-position: -53px 0; }
+.nalr{{{cns}}} .nalr-level { left: 38px; top: 49px; }
+.nalr{{{cns}}} .nalr-blend { left: 142px; top: 49px; }
+.nalr{{{cns}}} .nalr-treble { left: 246px; top: 49px; }
+.nalr{{{cns}}} .nalr-drive { left: 454px; top: 49px; }
+.nalr{{{cns}}} .nalr-bass { left: 350px; top: 49px; }
+.nalr{{{cns}}}.rev2 .nalr-bass { left: 303px; top: 141px; }
+.nalr{{{cns}}} .nalr-presence { left: 297px; top: 139px; }
+.nalr{{{cns}}}.rev2 .nalr-presence { left: 350px; top: 49px; }
+.nalr{{{cns}}}.rev2 .nalr-mid { left: 198px; top: 141px; }
+.nalr{{{cns}}} .nalr-led { left: 402px; top: 217px; }
+.nalr{{{cns}}}.rev2 .nalr-led { left: 405px; top: 220px; }
+.nalr{{{cns}}} .nalr-foot { left: 465px; top: 338px; }
+.nalr{{{cns}}}.rev2 .nalr-mid_shift { left: 169px; top: 241px; }
+.nalr{{{cns}}}.rev2 .nalr-bass_shift { left: 218px; top: 241px; }
+.nalr{{{cns}}} .nalr-v2only { display: none; }
+.nalr{{{cns}}}.rev2 .nalr-v2only { display: block; }
+.nalr{{{cns}}} .mod-pedal-input, .nalr{{{cns}}} .mod-pedal-output { top: 150px; }

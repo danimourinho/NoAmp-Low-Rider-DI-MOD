@@ -1,0 +1,34 @@
+<div class="mod-pedal nalr{{{cns}}}">
+    <div mod-role="drag-handle" class="mod-drag-handle"></div>
+    <div class="nalr-knob nalr-level" title="Level" mod-role="input-control-port" mod-port-symbol="level"></div>
+    <div class="nalr-knob nalr-blend" title="Blend" mod-role="input-control-port" mod-port-symbol="blend"></div>
+    <div class="nalr-knob nalr-treble" title="Treble" mod-role="input-control-port" mod-port-symbol="treble"></div>
+    <div class="nalr-knob nalr-bass" title="Bass" mod-role="input-control-port" mod-port-symbol="bass"></div>
+    <div class="nalr-knob nalr-drive" title="Drive" mod-role="input-control-port" mod-port-symbol="drive"></div>
+    <div class="nalr-knob nalr-presence" title="Presence" mod-role="input-control-port" mod-port-symbol="presence"></div>
+    <div class="nalr-knob nalr-mid nalr-v2only" title="Mid" mod-role="input-control-port" mod-port-symbol="mid"></div>
+    <div class="nalr-btn nalr-mid_shift nalr-v2only" title="Mid Shift" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="mid_shift"></div>
+    <div class="nalr-btn nalr-bass_shift nalr-v2only" title="Bass Shift" mod-widget="switch" mod-role="input-control-port" mod-port-symbol="bass_shift"></div>
+    <div class="nalr-val-mid_shift nalr-v2only"></div>
+    <div class="nalr-val-bass_shift nalr-v2only"></div>
+    <div class="nalr-sel"></div>
+    <div class="nalr-zone z0" title="V1 Early" nalr-rev="revision" nalr-val="0"></div>
+    <div class="nalr-zone z1" title="V1 Late" nalr-rev="revision" nalr-val="1"></div>
+    <div class="nalr-zone z2" title="V2" nalr-rev="revision" nalr-val="2"></div>
+    <div class="nalr-led" mod-role="bypass-light"></div>
+    <div class="nalr-foot" title="Bypass" mod-role="bypass"></div>
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>
