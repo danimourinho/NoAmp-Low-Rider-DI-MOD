@@ -1,26 +1,6 @@
 build/
+bin/
+__pycache__/
 .DS_Store
-*.user
-*.xcodeproj
-*.xcworkspace
-Builds/
-JuceLibraryCode/
 .idea/
 .vscode/
-# analysis harness artifacts (regenerate from gen_test_signal.py; never commit captures)
-*.wav
-__pycache__/
-.venv/
-analysis/pedal_results*/
-
-# Generated A/B analysis outputs
-analysis/reports/
-
-# Storybloq session-local state (tickets/issues/roadmap ARE tracked; these are not)
-.story/snapshots/
-.story/sessions/
-.story/status.json
-
-# Kilo local agent state (worktrees + node_modules)
-.kilo/
-Testing/
