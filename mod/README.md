@@ -51,7 +51,7 @@ Dwarf and Duo X start at 2x; on the Duo, 1x may be needed. HQ off saves 5 to 10%
 
 | Path | What |
 | --- | --- |
-| `plugins/noamp-lrdi/` | The DPF wrapper (`NoAmpPlugin.cpp`), mirroring `src/PluginProcessor.cpp`'s `processBlock` |
+| `plugins/noamp-lrdi/` | The DPF wrapper (`NoAmpPlugin.cpp`), mirroring the desktop plugin's `processBlock` (`desktop-original` branch) |
 | `bundle/noamp-lrdi.lv2/` | Hand-written TTL; `manifest.ttl` and `presets.ttl` come from `tools/gen_presets.py` |
 | `bundle/noamp-lrdi.lv2/modgui*` | The pedal face. Images, template and CSS come from `tools/build_face.py`; `modgui.ttl` and `script-noamp.js` are hand-written |
 | `shim/juce_dsp/` | Stand-in for the one JUCE class the circuit uses, `juce::dsp::Oversampling<double>`: a port of JUCE 8's FIR half-band stages with coefficients dumped from JUCE. `tests/os_shim_test.cpp` checks it bit-for-bit against real JUCE output (`tests/os_ref.bin`) |
@@ -78,8 +78,8 @@ NoAmp Low Rider DI is by Leigh Pierce (tehguitarist),
 AGPL-3.0; this port keeps that licence. **Ported to MOD Devices By HLG Audio Labs.**
 
 The pedal face (`bundle/noamp-lrdi.lv2/modgui/`) is built by `tools/build_face.py` from the
-original plugin's artwork in `../ui/` (faceplates, knob, footswitch, LED, selector, buttons), with
-the selector labels set in Anton (SIL OFL 1.1, `../src/ui/fonts/OFL.txt`) as on the desktop.
+original plugin's artwork in `../ui/` (faceplates, knob, footswitch, LED, selector, buttons), with the HLG Audio Labs logo and
+credit (`art/hlg-logo.png`) and the selector labels set in Anton (SIL OFL 1.1, `../src/ui/fonts/OFL.txt`) as on the desktop.
 The MOD build follows the [MOD plugin playbook](https://github.com/Kiwooky/MOD-plugin-playbook)
 (MIT, `tools/LICENSE-mod-plugin-playbook.txt`; `tools/lv2test.py`, `lv2host.c`, `ttlcmp.py` and
 `package_harness.mk` are from it). DPF is ISC (`dpf/LICENSE`), chowdsp_wdf is BSD-3-Clause

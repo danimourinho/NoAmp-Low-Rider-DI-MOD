@@ -1,6 +1,5 @@
 #!/usr/bin/make -f
-# MOD (LV2) build of NoAmp Low Rider DI. The desktop plugin is built with CMake from the repo root;
-# this Makefile only builds the MOD bundle.
+# MOD (LV2) build of NoAmp Low Rider DI.
 #
 #   make                      build bin/noamp-lrdi.lv2 (DSP + TTL)
 #   make install DESTDIR=...  install into $(DESTDIR)$(PREFIX)/lib/lv2

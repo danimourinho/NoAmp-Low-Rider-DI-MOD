@@ -3,7 +3,7 @@ Duo build under qemu; tools/lv2test.py comes from the MOD plugin playbook).
 
 What they prove:
   1. Same sound as the desktop plugin: if NOAMP_REF points at the desktop project's OfflineRender
-     (analysis/offline_render.cpp, real JUCE), the MOD plugin's output must null against it for every
+     (analysis/offline_render.cpp on the desktop-original branch, real JUCE), the MOD plugin's output must null against it for every
      revision, oversampling factor and a spread of knob settings.
   2. Every revision is alive, finite and bounded at bass/guitar level and at the extremes.
   3. Bypass hands back the input unchanged, and the switch doesn't click.

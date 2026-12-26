@@ -35,6 +35,7 @@
 .nalr{{{cns}}} .nalr-foot { left: 465px; top: 338px; }
 .nalr{{{cns}}}.rev2 .nalr-mid_shift { left: 169px; top: 241px; }
 .nalr{{{cns}}}.rev2 .nalr-bass_shift { left: 218px; top: 241px; }
+.nalr{{{cns}}} .nalr-credit { position: absolute; left: 18px; top: 410px; width: 105px; height: 16px; z-index: 20; opacity: 0.8; background-image: url(/resources/credit.png{{{ns}}}); background-size: 105px 16px; }
 .nalr{{{cns}}} .nalr-v2only { display: none; }
 .nalr{{{cns}}}.rev2 .nalr-v2only { display: block; }
 .nalr{{{cns}}} .mod-pedal-input, .nalr{{{cns}}} .mod-pedal-output { top: 150px; }

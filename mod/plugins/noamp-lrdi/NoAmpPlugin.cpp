@@ -1,7 +1,7 @@
 // NoAmp Low Rider DI for MOD devices: a DPF (LV2) wrapper around the desktop plugin's circuit model.
 //
 // The sound is the desktop plugin's: src/dsp (V1EarlyDSP / V1LateDSP / V2DSP) is compiled as-is, and
-// run() mirrors NoAmpLowRiderDIAudioProcessor::processBlock (src/PluginProcessor.cpp): input trim ->
+// run() mirrors the desktop processBlock (src/PluginProcessor.cpp on the desktop-original branch): input trim ->
 // volts (kInputRef) -> the selected revision's circuit -> makeup / kInputRef -> output trim, with the
 // 30 ms revision crossfade and a 5 ms bypass crossfade back to the untouched input.
 //
@@ -84,7 +84,7 @@ protected:
     const char* getMaker() const override { return DISTRHO_PLUGIN_BRAND; }
     const char* getHomePage() const override { return DISTRHO_PLUGIN_URI; }
     const char* getLicense() const override { return "AGPL-3.0-or-later"; }
-    uint32_t getVersion() const override { return d_version(1, 0, 3); } // = lv2:minorVersion 2, lv2:microVersion 3
+    uint32_t getVersion() const override { return d_version(1, 0, 4); } // = lv2:minorVersion 2, lv2:microVersion 4
     int64_t getUniqueId() const override { return d_cconst('N', 'L', 'R', 'm'); }
 
     void initParameter(uint32_t index, Parameter& p) override
@@ -183,23 +183,23 @@ protected:
 
     void activate() override
     {
-        fSampleRate = getSampleRate();
+        const double sampleRate = getSampleRate();
         const int os = osFactor();
         fEarly.setOversamplingFactor(os);
-        fEarly.prepare(fSampleRate, kMaxBlock);
+        fEarly.prepare(sampleRate, kMaxBlock);
         fEarly.reset();
         fLate.setOversamplingFactor(os);
-        fLate.prepare(fSampleRate, kMaxBlock);
+        fLate.prepare(sampleRate, kMaxBlock);
         fLate.reset();
         fV2.setOversamplingFactor(os);
-        fV2.prepare(fSampleRate, kMaxBlock);
+        fV2.prepare(sampleRate, kMaxBlock);
         fV2.reset();
         fVolts.assign(kMaxBlock, 0.0);
         fVoltsPrev.assign(kMaxBlock, 0.0);
-        fInTrim.reset(fSampleRate, kTrimRampSeconds);
-        fOutTrim.reset(fSampleRate, kTrimRampSeconds);
-        fBypassMix.reset(fSampleRate, kBypassRampSeconds);
-        fRevisionFade.reset(fSampleRate, kRevisionCrossfadeSeconds);
+        fInTrim.reset(sampleRate, kTrimRampSeconds);
+        fOutTrim.reset(sampleRate, kTrimRampSeconds);
+        fBypassMix.reset(sampleRate, kBypassRampSeconds);
+        fRevisionFade.reset(sampleRate, kRevisionCrossfadeSeconds);
         fFirst = true;
     }
 
@@ -332,7 +332,6 @@ private:
     }
 
     float fParams[kParameterCount];
-    double fSampleRate = 48000.0;
     bool fFirst = true;
     int fActive = 0, fFadingFrom = -1;
 

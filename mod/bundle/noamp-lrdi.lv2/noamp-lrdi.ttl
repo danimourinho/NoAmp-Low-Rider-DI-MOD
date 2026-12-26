@@ -21,7 +21,7 @@ Original plugin: NoAmp Low Rider DI by Leigh Pierce (tehguitarist), https://gith
 
 Ported to MOD Devices By HLG Audio Labs.""" ;
     lv2:minorVersion 2 ;
-    lv2:microVersion 3 ;
+    lv2:microVersion 4 ;
     lv2:optionalFeature lv2:hardRTCapable ;
     lv2:requiredFeature <http://lv2plug.in/ns/ext/options#options> ,
                         <http://lv2plug.in/ns/ext/urid#map> ;

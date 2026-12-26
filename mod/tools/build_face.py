@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the MOD pedal face (modgui) from the original plugin's UI art in ../ui.
 
-Positions and sizes come from ui/positions.csv and src/PluginEditor.cpp (1900x1450 texture
+Positions and sizes come from ui/positions.csv and the desktop editor's layout (1900x1450 texture
 pixels), scaled by S. Writes modgui.ttl and modgui/ into the bundle. Run from mod/:
     python3 tools/build_face.py bundle/noamp-lrdi.lv2
 then tools/render_face.py for the screenshot and thumbnail.
@@ -116,6 +116,21 @@ def main(bundle):
         l, t = box(c, vw, vh)
         vcss.append((sym, l, t, vw))
 
+    # "Ported by HLG Audio Labs" credit with the HLG logo, small, bottom left. Drawn at 2x and shown
+    # at half size so the tiny text stays sharp on high-density screens.
+    logo = Image.open(os.path.join(HERE, '..', 'art', 'hlg-logo.png')).convert('RGBA')
+    lh = 2 * 16
+    logo = logo.resize((round(logo.width * lh / logo.height), lh), Image.LANCZOS)
+    tint = Image.new('RGBA', logo.size, YELLOW + (255,)); tint.putalpha(logo.getchannel('A'))
+    ctext = text_img('Ported by HLG Audio Labs', ImageFont.truetype(BOLD, 2 * 7), YELLOW + (255,))
+    cw = logo.width + 8 + ctext.width - 4
+    cw += cw % 2
+    credit = Image.new('RGBA', (cw, lh), (0, 0, 0, 0))
+    credit.alpha_composite(tint, (0, 0))
+    credit.alpha_composite(ctext, (logo.width + 6, (lh - ctext.height) // 2 + 1))
+    q(credit).save(os.path.join(out, 'credit.png'))
+    creditW, creditH = cw // 2, lh // 2
+
     # ---- stylesheet ----
     P = '.nalr{{{cns}}}'
     css = ['/* NoAmp Low Rider DI face, built by mod/tools/build_face.py from the original UI art */',
@@ -154,6 +169,9 @@ def main(bundle):
             css.append('%s .nalr-%s { left: %dpx; top: %dpx; }' % ((P, name) + box(v1, sz, sz)))
         if v2 and v2 != v1:
             css.append('%s.rev2 .nalr-%s { left: %dpx; top: %dpx; }' % ((P, name) + box(v2, sz, sz)))
+    css.append('%s .nalr-credit { position: absolute; left: 18px; top: %dpx; width: %dpx; height: %dpx; z-index: 20; '
+               'opacity: 0.8; background-image: url(/resources/credit.png{{{ns}}}); background-size: %dpx %dpx; }'
+               % (P, H - creditH - 9, creditW, creditH, creditW, creditH))
     css.append('%s .nalr-v2only { display: none; }' % P)
     css.append('%s.rev2 .nalr-v2only { display: block; }' % P)
     css.append('%s .mod-pedal-input, %s .mod-pedal-output { top: 150px; }' % (P, P))
@@ -180,6 +198,7 @@ def main(bundle):
         html.append('    <div class="nalr-zone z%d" title="%s" nalr-rev="revision" nalr-val="%d"></div>' % (n, lab, n))
     html += ['    <div class="nalr-led" mod-role="bypass-light"></div>',
              '    <div class="nalr-foot" title="Bypass" mod-role="bypass"></div>',
+             '    <div class="nalr-credit" title="Ported to MOD Devices by HLG Audio Labs"></div>',
              '    <div class="mod-pedal-input">',
              '        {{#effect.ports.audio.input}}',
              '        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">',
