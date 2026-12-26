@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the MOD pedal face (modgui) from the original plugin's UI art in ../ui.
 
-Positions and sizes come from ui/positions.csv and the desktop editor's layout (1900x1450 texture
+Positions and sizes come from the original plugin's editor layout (1900x1450 texture
 pixels), scaled by S. Writes modgui.ttl and modgui/ into the bundle. Run from mod/:
     python3 tools/build_face.py bundle/noamp-lrdi.lv2
 then tools/render_face.py for the screenshot and thumbnail.

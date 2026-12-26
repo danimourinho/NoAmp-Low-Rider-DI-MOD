@@ -66,9 +66,8 @@ sheet for each revision) are included.
 | `tests/` | The original's circuit tests that run without JUCE; the check script runs them on the MOD build |
 | `mod/` | The MOD port: DPF wrapper, LV2 bundle and face, package file, tools and tests. Details in [`mod/README.md`](mod/README.md) |
 
-The desktop (VST3/AU) plugin, its analysis tools and documentation stay in the
-[original repository](https://github.com/tehguitarist/NoAmp-Low-Rider-DI); the last desktop state of
-this fork is kept on the `desktop-original` branch.
+The desktop (VST3/AU) plugin, its analysis tools and documentation are in the
+[original repository](https://github.com/tehguitarist/NoAmp-Low-Rider-DI).
 
 ## Credits and licence
 

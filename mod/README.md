@@ -2,7 +2,7 @@
 
 This folder builds NoAmp Low Rider DI as an LV2 plugin for the MOD Duo, Duo X and Dwarf. The sound
 is the desktop plugin's: the circuit model in `../src/dsp` is compiled unchanged, and the MOD plugin's
-output nulls against the desktop renderer (`analysis/offline_render.cpp` in the original repository, or this fork's `desktop-original` branch) to about -145 dB, which is
+output nulls against the desktop renderer (`analysis/offline_render.cpp` in the original repository) to about -145 dB, which is
 float rounding, for all three revisions at 1x, 2x and 4x oversampling.
 
 ## Installing on your MOD
@@ -51,7 +51,7 @@ Dwarf and Duo X start at 2x; on the Duo, 1x may be needed. HQ off saves 5 to 10%
 
 | Path | What |
 | --- | --- |
-| `plugins/noamp-lrdi/` | The DPF wrapper (`NoAmpPlugin.cpp`), mirroring the desktop plugin's `processBlock` (`desktop-original` branch) |
+| `plugins/noamp-lrdi/` | The DPF wrapper (`NoAmpPlugin.cpp`), mirroring the desktop plugin's `processBlock` (original repository) |
 | `bundle/noamp-lrdi.lv2/` | Hand-written TTL; `manifest.ttl` and `presets.ttl` come from `tools/gen_presets.py` |
 | `bundle/noamp-lrdi.lv2/modgui*` | The pedal face. Images, template and CSS come from `tools/build_face.py`; `modgui.ttl` and `script-noamp.js` are hand-written |
 | `shim/juce_dsp/` | Stand-in for the one JUCE class the circuit uses, `juce::dsp::Oversampling<double>`: a port of JUCE 8's FIR half-band stages with coefficients dumped from JUCE. `tests/os_shim_test.cpp` checks it bit-for-bit against real JUCE output (`tests/os_ref.bin`) |

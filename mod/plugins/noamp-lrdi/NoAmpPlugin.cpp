@@ -1,7 +1,7 @@
 // NoAmp Low Rider DI for MOD devices: a DPF (LV2) wrapper around the desktop plugin's circuit model.
 //
 // The sound is the desktop plugin's: src/dsp (V1EarlyDSP / V1LateDSP / V2DSP) is compiled as-is, and
-// run() mirrors the desktop processBlock (src/PluginProcessor.cpp on the desktop-original branch): input trim ->
+// run() mirrors the desktop processBlock (src/PluginProcessor.cpp in the original repository): input trim ->
 // volts (kInputRef) -> the selected revision's circuit -> makeup / kInputRef -> output trim, with the
 // 30 ms revision crossfade and a 5 ms bypass crossfade back to the untouched input.
 //
