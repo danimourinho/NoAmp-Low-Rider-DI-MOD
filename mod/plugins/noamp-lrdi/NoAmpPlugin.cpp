@@ -84,7 +84,7 @@ protected:
     const char* getMaker() const override { return DISTRHO_PLUGIN_BRAND; }
     const char* getHomePage() const override { return DISTRHO_PLUGIN_URI; }
     const char* getLicense() const override { return "AGPL-3.0-or-later"; }
-    uint32_t getVersion() const override { return d_version(1, 0, 4); } // = lv2:minorVersion 2, lv2:microVersion 4
+    uint32_t getVersion() const override { return d_version(1, 0, 5); } // = lv2:minorVersion 2, lv2:microVersion 5
     int64_t getUniqueId() const override { return d_cconst('N', 'L', 'R', 'm'); }
 
     void initParameter(uint32_t index, Parameter& p) override

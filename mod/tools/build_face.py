@@ -116,18 +116,23 @@ def main(bundle):
         l, t = box(c, vw, vh)
         vcss.append((sym, l, t, vw))
 
-    # "Ported by HLG Audio Labs" credit with the HLG logo, small, bottom left. Drawn at 2x and shown
+    # "Ported by HLG Audio Labs" credit with the HLG logo, small, just above "AMP" in the
+    # wordmark, between the big A and the end of the P (V2's wordmark sits lower, under its yellow line). Drawn at 2x and shown
     # at half size so the tiny text stays sharp on high-density screens.
     logo = Image.open(os.path.join(HERE, '..', 'art', 'hlg-logo.png')).convert('RGBA')
-    lh = 2 * 16
+    lh, cw = 2 * 12, 2 * 120          # fills the gap over "MP": 120 x 12 px on the face
     logo = logo.resize((round(logo.width * lh / logo.height), lh), Image.LANCZOS)
     tint = Image.new('RGBA', logo.size, YELLOW + (255,)); tint.putalpha(logo.getchannel('A'))
-    ctext = text_img('Ported by HLG Audio Labs', ImageFont.truetype(BOLD, 2 * 7), YELLOW + (255,))
-    cw = logo.width + 8 + ctext.width - 4
-    cw += cw % 2
+    size = 30
+    while True:                        # largest text that fits beside the logo
+        ctext = text_img('Ported by HLG Audio Labs', ImageFont.truetype(BOLD, size), YELLOW + (255,))
+        if logo.width + 6 + ctext.width - 4 <= cw and ctext.height - 4 <= lh:
+            break
+        size -= 1
     credit = Image.new('RGBA', (cw, lh), (0, 0, 0, 0))
     credit.alpha_composite(tint, (0, 0))
-    credit.alpha_composite(ctext, (logo.width + 6, (lh - ctext.height) // 2 + 1))
+    tx = cw - (ctext.width - 2)        # text right-aligned so the block spans the full width
+    credit.alpha_composite(ctext, (tx, (lh - ctext.height) // 2 + 1))
     q(credit).save(os.path.join(out, 'credit.png'))
     creditW, creditH = cw // 2, lh // 2
 
@@ -169,9 +174,10 @@ def main(bundle):
             css.append('%s .nalr-%s { left: %dpx; top: %dpx; }' % ((P, name) + box(v1, sz, sz)))
         if v2 and v2 != v1:
             css.append('%s.rev2 .nalr-%s { left: %dpx; top: %dpx; }' % ((P, name) + box(v2, sz, sz)))
-    css.append('%s .nalr-credit { position: absolute; left: 18px; top: %dpx; width: %dpx; height: %dpx; z-index: 20; '
+    css.append('%s .nalr-credit { position: absolute; left: %dpx; top: %dpx; width: %dpx; height: %dpx; z-index: 20; '
                'opacity: 0.8; background-image: url(/resources/credit.png{{{ns}}}); background-size: %dpx %dpx; }'
-               % (P, H - creditH - 9, creditW, creditH, creditW, creditH))
+               % (P, 281, 307, creditW, creditH, creditW, creditH))
+    css.append('%s.rev2 .nalr-credit { left: 276px; top: 332px; }' % P)
     css.append('%s .nalr-v2only { display: none; }' % P)
     css.append('%s.rev2 .nalr-v2only { display: block; }' % P)
     css.append('%s .mod-pedal-input, %s .mod-pedal-output { top: 150px; }' % (P, P))
